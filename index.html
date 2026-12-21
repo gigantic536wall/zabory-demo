@@ -216,4 +216,38 @@ let x,y
 el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
 el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const dir=dx<0?1:-1;dlg.open?show(current+dir):slide(dir)}},{passive:true})
 }
-</script></html>
+</script><script>
+(()=>{
+ const id=115261072,key='analytics-'+id;
+ if(location.protocol!=='https:'||window['loaded'+id])return;
+ window['loaded'+id]=true;
+ let choice;
+ try{choice=localStorage.getItem(key)}catch{}
+ const start=()=>{
+  const ym=window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};
+  ym.l=Date.now();
+  const script=document.createElement('script');
+  script.async=true;
+  script.src='https://mc.yandex.ru/metrika/tag.js?id='+id;
+  document.head.append(script);
+  ym(id,'init',{webvisor:false,clickmap:false,trackLinks:false,accurateTrackBounce:true,url:location.origin+location.pathname,referrer:''});
+ };
+ const host=document.createElement('div');
+ document.body.append(host);
+ const root=host.attachShadow({mode:'open'});
+ const render=()=>{
+  root.innerHTML='<style>section{position:fixed;z-index:2147483646;left:12px;bottom:12px;width:min(330px,calc(100vw - 56px));padding:15px;background:#fff;color:#19232f;box-shadow:0 3px 24px #0003;border-radius:14px;font:14px/1.45 system-ui;text-align:left}button{background:#203347;color:white;border:0;border-radius:8px;cursor:pointer;font:inherit;padding:8px 13px;margin:10px 6px 0 0}aside{text-align:center;background:white;color:#26394b;font:12px system-ui}aside button{background:none;color:inherit;text-decoration:underline;margin:0}</style>'+(choice?'<aside><button>Настройки аналитики</button></aside>':'<section role="region" aria-label="Аналитика">Разрешить Яндекс Метрике использовать cookie для подсчёта посетителей? Ваш выбор можно изменить внизу страницы.<br><button>Разрешить</button><button>Отказаться</button></section>');
+  root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   if(choice){choice=null;render();return}
+   choice=i?'no':'yes';
+   try{localStorage.setItem(key,choice)}catch{}
+   if(i&&window['started'+id]){location.reload();return}
+   if(!i&&!window['started'+id]){window['started'+id]=true;start()}
+   render();
+  });
+ };
+ render();
+ if(choice==='yes'){window['started'+id]=true;start()}
+})();
+</script>
+</html>
